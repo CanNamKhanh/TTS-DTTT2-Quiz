@@ -13371,10 +13371,10 @@
           q = D[x.id],
           done = x.a !== null,
           box = $("qbox");
-        box.innerHTML = `<div class="mut">${q.m} · câu ${q.n} trong đề</div><p><b>Câu ${S.i + 1}.</b> ${q.q}</p>${q.f.map(img).join("")}
+        box.innerHTML = `<div class="mut">${q.m} · câu ${q.n} trong đề</div><p><b>Câu ${S.i + 1}.</b> ${q.q}</p>${(q.f || []).map(img).join("")}
  ${x.o.map((o, j) => `<button class="opt ${done && o === q.k ? "ok" : done && o === x.a ? "no" : ""}" ${done ? "disabled" : ""}><b>${"ABCD"[j]}</b><span>${q.o[o]}</span></button>`).join("")}
  ${q.x ? '<p class="mut">File PDF chỉ còn đáp án đúng ở câu này, ba phương án còn lại do web thêm vào.</p>' : ""}
- ${done ? `<p style="color:var(--${x.a === q.k ? "ok" : "no"})"><b>${x.a === q.k ? "Chính xác!" : "Chưa đúng. Đáp án đúng là " + "ABCD"[x.o.indexOf(q.k)] + "."}</b></p><details ${x.a !== q.k ? "open" : ""}><summary>Xem lời giải</summary>${x.o.some((o, j) => o !== j) ? '<p class="mut">Chữ cái trong lời giải theo thứ tự gốc của đề.</p>' : ""}${q.e.map(img).join("")}</details>` : ""}
+ ${done ? `<p style="color:var(--${x.a === q.k ? "ok" : "no"})"><b>${x.a === q.k ? "Chính xác!" : "Chưa đúng. Đáp án đúng là " + "ABCD"[x.o.indexOf(q.k)] + "."}</b></p>${(q.e || []).length ? "" : "<!--"}<details ${x.a !== q.k ? "open" : ""}><summary>Xem lời giải</summary>${x.o.some((o, j) => o !== j) ? '<p class="mut">Chữ cái trong lời giải theo thứ tự gốc của đề.</p>' : ""}${(q.e || []).map(img).join("")}</details>${(q.e || []).length ? "" : "-->"}` : ""}
  <div class="row" style="justify-content:space-between;margin-top:16px"><button id="prev">Câu trước</button><button class="pri" id="next">Câu tiếp</button></div>`;
         if (!same) {
           box.classList.remove("in");
